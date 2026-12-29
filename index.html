@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      document.querySelector('meta[name="color-scheme"]').content =
+        saved === 'light' || saved === 'dark' ? saved : 'light dark';
+    } catch {}
+  </script>
+  <meta name="description" content="A warm, faith-friendly, playful personal browser companion for Sumaiya (Ammu) with local memory, daily Salah & dhikr check-ins, and browser voice.">
+  <meta name="theme-color" content="#155744">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Noor — Ammu's Companion</title>
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to content</a>
+
+  <div class="app-shell">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar" aria-label="Companion navigation and overview">
+      <div class="brand-card">
+        <img src="./icon.svg" alt="" width="44" height="44" class="brand-icon">
+        <div class="brand-text">
+          <div class="brand-name" id="sidebar-bot-name">Noor</div>
+          <div class="brand-sub" id="sidebar-sub">For Ammu</div>
+        </div>
+      </div>
+
+      <nav class="side-nav" aria-label="Primary">
+        <button type="button" class="nav-btn is-active" data-view="chat" aria-current="page">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A3.5 3.5 0 0 1 4 12.5v-6Z"/></svg>
+          <span>Chat</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="today">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3a6.5 6.5 0 0 0 7.9 8.7A8 8 0 1 1 12 3Z"/><path d="M18.5 4.5v3M17 6h3"/></svg>
+          <span>Today</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="memories">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2H18v18H8.5A2.5 2.5 0 0 0 6 22V4.5Z"/><path d="M6 19.5A2.5 2.5 0 0 1 8.5 17H18M10 7h5M10 11h5"/></svg>
+          <span>Memories</span>
+        </button>
+        <button type="button" class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h.1a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+          <span>Settings</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="mini-status" id="sidebar-status">
+          <span class="status-dot" id="sidebar-status-dot"></span>
+          <span id="sidebar-status-text">Offline Cozy Mode</span>
+        </div>
+        <div class="mini-stats">
+          <div class="mini-stat">
+            <strong id="stat-memories">0</strong>
+            <span>Memories</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="stat-prayers">0/5</strong>
+            <span>Salah</span>
+          </div>
+          <div class="mini-stat">
+            <strong id="stat-dhikr">0</strong>
+            <span>Dhikr</span>
+          </div>
+        </div>
+        <button type="button" class="btn-subtle btn-block" id="open-greeting-btn" hidden>
+          Play Voice Greeting
+        </button>
+        <p class="privacy-note">All memories &amp; keys stay privately in this browser.</p>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main id="main-content" class="workspace">
+      <!-- CHAT VIEW -->
+      <section id="view-chat" class="view view-chat" aria-labelledby="chat-heading">
+        <header class="view-header chat-header">
+          <div class="greeting-block">
+            <div class="arabic-salam" lang="ar">السَّلَامُ عَلَيْكُمْ</div>
+            <h1 id="chat-heading" tabindex="-1">Assalamu Alaikum, Ammu!</h1>
+            <p class="subtitle" id="chat-subtitle">Sabah al-khair — Bismillah for a lovely day.</p>
+            <div class="date-pills">
+              <span class="pill" id="pill-gregorian"></span>
+              <span class="pill pill-gold" id="pill-hijri"></span>
+            </div>
+          </div>
+          <div class="header-actions">
+            <button type="button" class="pill-btn" id="auto-speak-toggle" aria-pressed="false" title="Toggle reading replies aloud">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sm"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+              <span id="auto-speak-label">Voice Off</span>
+            </button>
+            <button type="button" class="pill-btn pill-mode" id="mode-badge-btn">
+              <span class="status-dot" id="header-status-dot"></span>
+              <span id="header-status-text">Add Gemini Key</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- Daily Dua / Verse Banner -->
+        <details class="dua-card" id="daily-dua-card">
+          <summary class="dua-summary">
+            <span class="dua-label">✦ Today's Reflection &amp; Dua</span>
+            <span class="dua-source" id="dua-source"></span>
+          </summary>
+          <div class="dua-body">
+            <p class="dua-arabic" lang="ar" dir="rtl" id="dua-arabic"></p>
+            <p class="dua-translit" id="dua-translit"></p>
+            <p class="dua-translation" id="dua-translation"></p>
+          </div>
+        </details>
+
+        <!-- Message Feed -->
+        <div class="chat-feed" id="chat-feed" role="log" aria-live="polite" aria-label="Conversation"></div>
+
+        <!-- Quick Starter Chips -->
+        <div class="starter-row" id="starter-row" aria-label="Quick conversation starters"></div>
+
+        <!-- Composer -->
+        <form class="composer" id="chat-form">
+          <label for="chat-input" class="visually-hidden">Write a message to your companion</label>
+          <textarea
+            id="chat-input"
+            rows="1"
+            placeholder="Say salaam..."
+            maxlength="2000"
+          ></textarea>
+          <div class="composer-actions">
+            <button type="button" class="icon-btn" id="mic-btn" aria-label="Speak your message" aria-pressed="false" title="Voice input">
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 2a3 3 0 0 0-3 3v6a3 3 0 1 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg>
+            </button>
+            <button type="submit" class="btn-primary send-btn" id="send-btn" aria-label="Send message">
+              <span>Send</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true" class="icon-sm"><path d="m4 12 15-8-4.5 16-3.2-5.5L4 12Z"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="composer-hint" id="composer-hint">Press Enter to send · Shift+Enter for a new line · Browser voice stays private on your device.</p>
+      </section>
+
+      <!-- TODAY VIEW -->
+      <section id="view-today" class="view view-today" aria-labelledby="today-heading" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="today-heading" tabindex="-1">Daily Rhythm</h1>
+            <p class="subtitle" id="today-date-sub">Your gentle check-in for today — zero pressure, just barakah.</p>
+          </div>
+        </header>
+
+        <div class="today-grid">
+          <!-- Mood & Niyyah -->
+          <article class="card">
+            <div class="card-head">
+              <h2>How's your heart today?</h2>
+              <span class="badge-soft" id="mood-saved-label">Pick a mood</span>
+            </div>
+            <div class="mood-grid" id="mood-grid" role="group" aria-label="Today's mood"></div>
+
+            <div class="field-group mt-lg">
+              <label for="niyyah-input">Morning Niyyah (intention)</label>
+              <input type="text" id="niyyah-input" placeholder="e.g., Stay patient, finish my project, call Amma">
+            </div>
+
+            <div class="field-group mt-md">
+              <label for="priority-input">Top 3 small priorities</label>
+              <div class="inline-add">
+                <input type="text" id="priority-input" placeholder="Add a small doable win...">
+                <button type="button" class="btn-secondary" id="add-priority-btn">Add</button>
+              </div>
+              <ul class="priority-list" id="priority-list"></ul>
+            </div>
+          </article>
+
+          <!-- Salah Tracker -->
+          <article class="card">
+            <div class="card-head">
+              <h2>Salah Check-in</h2>
+              <span class="badge-gold" id="salah-count-badge">0 / 5</span>
+            </div>
+            <p class="muted small">Gentle daily check-in — every prayer is a reset button for the soul.</p>
+            <div class="prayer-list" id="prayer-list"></div>
+            <p class="prayer-celebration" id="prayer-celebration" hidden>MashaAllah, all 5 checked in today! May Allah accept every sajdah.</p>
+            <div class="week-strip-wrap">
+              <div class="small muted">Last 7 days</div>
+              <div class="week-strip" id="prayer-week-strip"></div>
+            </div>
+          </article>
+
+          <!-- Digital Tasbih -->
+          <article class="card tasbih-card">
+            <div class="card-head">
+              <h2>Digital Tasbih</h2>
+              <div class="tasbih-tools">
+                <button type="button" class="chip-toggle" id="tasbih-sound-btn" aria-pressed="true">Chime On</button>
+                <button type="button" class="btn-text" id="tasbih-reset-btn">Reset</button>
+              </div>
+            </div>
+            <div class="dhikr-select-row">
+              <label for="dhikr-select" class="visually-hidden">Choose dhikr phrase</label>
+              <select id="dhikr-select"></select>
+            </div>
+            <div class="tasbih-arabic" lang="ar" dir="rtl" id="tasbih-arabic"></div>
+            <p class="muted small center" id="tasbih-meaning"></p>
+            <div class="tasbih-ring-wrap">
+              <button type="button" class="tasbih-tap-btn" id="tasbih-tap-btn" aria-label="Count one dhikr">
+                <svg class="tasbih-svg" viewBox="0 0 180 180" aria-hidden="true">
+                  <circle class="ring-track" cx="90" cy="90" r="76"/>
+                  <circle class="ring-progress" id="tasbih-ring-progress" cx="90" cy="90" r="76"/>
+                </svg>
+                <span class="tasbih-count-wrap">
+                  <strong id="tasbih-count">0</strong>
+                  <span id="tasbih-target">/ 33</span>
+                </span>
+              </button>
+            </div>
+            <p class="muted small center">Lifetime dhikr logged: <strong id="tasbih-lifetime">0</strong></p>
+          </article>
+
+          <!-- Evening Shukr & Note -->
+          <article class="card">
+            <div class="card-head">
+              <h2>Evening Shukr (Gratitude)</h2>
+              <span class="badge-soft">Alhamdulillah</span>
+            </div>
+            <p class="muted small">Three tiny blessings from today — your companion reads these to remember what brings you joy.</p>
+            <div class="shukr-stack">
+              <label for="shukr-1" class="visually-hidden">Gratitude item 1</label>
+              <input type="text" id="shukr-1" placeholder="1. Something sweet that happened today...">
+              <label for="shukr-2" class="visually-hidden">Gratitude item 2</label>
+              <input type="text" id="shukr-2" placeholder="2. Someone or something you're thankful for...">
+              <label for="shukr-3" class="visually-hidden">Gratitude item 3</label>
+              <input type="text" id="shukr-3" placeholder="3. One tiny win you're proud of...">
+            </div>
+            <div class="field-group mt-md">
+              <label for="day-note-input">Quick note or reflection</label>
+              <textarea id="day-note-input" rows="3" placeholder="Jot down anything on your mind for tomorrow..."></textarea>
+            </div>
+          </article>
+        </div>
+
+        <!-- Recent History -->
+        <article class="card mt-lg">
+          <div class="card-head">
+            <h2>Your Recent Days</h2>
+            <span class="muted small">Local timeline</span>
+          </div>
+          <div class="history-list" id="history-list"></div>
+        </article>
+      </section>
+
+      <!-- MEMORIES VIEW -->
+      <section id="view-memories" class="view view-memories" aria-labelledby="memories-heading" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="memories-heading" tabindex="-1">What I Remember</h1>
+            <p class="subtitle">Everything learned from your chats &amp; daily life. Pinned notes are always remembered first.</p>
+          </div>
+          <button type="button" class="btn-primary" id="add-memory-btn">+ Add Memory</button>
+        </header>
+
+        <div class="summary-grid" id="learning-stats"></div>
+
+        <div class="toolbar card">
+          <div class="search-wrap">
+            <label for="memory-search" class="visually-hidden">Search memories</label>
+            <input type="search" id="memory-search" placeholder="Search memories...">
+          </div>
+          <div class="filter-pills" id="memory-filters" role="group" aria-label="Filter memories by category"></div>
+        </div>
+
+        <div class="memory-grid" id="memory-grid"></div>
+      </section>
+
+      <!-- SETTINGS VIEW -->
+      <section id="view-settings" class="view view-settings" aria-labelledby="settings-heading" hidden>
+        <header class="view-header">
+          <div>
+            <h1 id="settings-heading" tabindex="-1">Make It Yours</h1>
+            <p class="subtitle">Rename your buddy, tune browser voices, connect Gemini, or back up your memories.</p>
+          </div>
+          <button type="button" class="btn-secondary" id="rerun-onboarding-btn">Run Welcome Picker</button>
+        </header>
+
+        <div class="settings-grid">
+          <!-- Identity -->
+          <article class="card">
+            <h2>Companion Name &amp; Vibe</h2>
+            <div class="field-group">
+              <label for="setting-bot-name">Companion's name</label>
+              <input type="text" id="setting-bot-name" maxlength="28" placeholder="Noor">
+              <div class="chip-row" id="settings-name-chips"></div>
+            </div>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label for="setting-full-name">Your name</label>
+                <input type="text" id="setting-full-name" maxlength="40" placeholder="Sumaiya">
+              </div>
+              <div class="field-group">
+                <label for="setting-nickname">What I should call you</label>
+                <input type="text" id="setting-nickname" maxlength="28" placeholder="Ammu">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <span class="label-text">Personality vibe</span>
+              <div class="vibe-options" id="settings-vibe-options" role="radiogroup" aria-label="Personality vibe"></div>
+            </div>
+
+            <div class="field-group">
+              <label for="setting-about-me">Anything else I should know about you?</label>
+              <textarea id="setting-about-me" rows="2" placeholder="Favorite snacks, routines, dreams, boundaries..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label for="setting-hijri-offset">Hijri date adjustment (for local moon sighting)</label>
+              <select id="setting-hijri-offset">
+                <option value="-1">-1 day</option>
+                <option value="0">Standard (Umm al-Qura)</option>
+                <option value="1">+1 day</option>
+              </select>
+            </div>
+          </article>
+
+          <!-- AI Brain (Gemini Key) -->
+          <article class="card">
+            <h2>AI Brain (Gemini API)</h2>
+            <div class="callout callout-gold">
+              <strong>Security first:</strong> Your Gemini API key is saved <em>only</em> in this browser's local storage. It is never uploaded to GitHub or shared with anyone — only sent directly to Google's Gemini API when you chat.
+            </div>
+            <div class="field-group mt-md">
+              <label for="setting-gemini-key">Gemini API Key</label>
+              <div class="inline-add">
+                <input type="password" id="setting-gemini-key" autocomplete="off" spellcheck="false" placeholder="Paste your Gemini API key here...">
+                <button type="button" class="btn-secondary" id="toggle-key-vis-btn">Show</button>
+              </div>
+              <p class="muted small">Without a key, the app still works in Cozy Offline Mode (quick replies, quizzes, Salah &amp; dhikr, and local memory).</p>
+            </div>
+
+            <div class="field-group">
+              <label for="setting-gemini-model">Model</label>
+              <select id="setting-gemini-model"></select>
+            </div>
+
+            <div class="field-group" id="custom-model-wrap" hidden>
+              <label for="setting-custom-model">Custom model ID</label>
+              <input type="text" id="setting-custom-model" placeholder="e.g., gemini-2.5-flash">
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn-primary" id="save-test-key-btn">Save &amp; Test Key</button>
+              <button type="button" class="btn-text" id="remove-key-btn">Remove Key</button>
+            </div>
+            <p class="status-feedback" id="gemini-test-feedback" role="status" aria-live="polite"></p>
+          </article>
+
+          <!-- Voice Studio -->
+          <article class="card">
+            <h2>Browser Voice Options</h2>
+            <p class="muted small">Uses your browser's built-in voices right now — zero cost and works privately on your device.</p>
+
+            <div class="field-group mt-md">
+              <label for="setting-voice-select">AI voice</label>
+              <select id="setting-voice-select"></select>
+            </div>
+
+            <div class="two-col">
+              <div class="field-group">
+                <label for="setting-voice-rate">Speed (<span id="voice-rate-val">1.0</span>x)</label>
+                <input type="range" id="setting-voice-rate" min="0.75" max="1.35" step="0.05" value="1">
+              </div>
+              <div class="field-group">
+                <label for="setting-voice-pitch">Pitch (<span id="voice-pitch-val">1.03</span>)</label>
+                <input type="range" id="setting-voice-pitch" min="0.8" max="1.3" step="0.01" value="1.03">
+              </div>
+            </div>
+
+            <label class="checkbox-row">
+              <input type="checkbox" id="setting-auto-speak">
+              <span>Automatically read new replies aloud</span>
+            </label>
+
+            <div class="btn-row mt-md">
+              <button type="button" class="btn-secondary" id="test-voice-btn">Test Voice</button>
+              <button type="button" class="btn-text" id="stop-voice-btn">Stop</button>
+            </div>
+
+            <hr class="divider">
+
+            <h3>Personal Voice Greeting Clip</h3>
+            <p class="muted small">Record or upload a short welcome audio (up to 20s) saved locally in this browser — great for adding a real human salaam!</p>
+            <div class="btn-row mt-sm">
+              <button type="button" class="btn-secondary" id="record-greeting-btn">Record Clip</button>
+              <label class="btn-secondary file-btn">
+                Upload Audio
+                <input type="file" id="upload-greeting-input" accept="audio/*" hidden>
+              </label>
+              <button type="button" class="btn-text" id="play-greeting-btn" hidden>Play</button>
+              <button type="button" class="btn-text danger-text" id="delete-greeting-btn" hidden>Remove</button>
+            </div>
+            <p class="status-feedback" id="greeting-status" role="status" aria-live="polite"></p>
+
+            <div class="future-box mt-md">
+              <strong>Custom Cloned Voice (Upgrade later)</strong>
+              <p class="muted small">When you're ready to swap in a custom cloned voice, this app can connect to a local <strong>VoiceStudio</strong> server or a hosted <strong>ElevenLabs proxy</strong> — keeping API keys safely off GitHub.</p>
+            </div>
+          </article>
+
+          <!-- Appearance & Data -->
+          <article class="card">
+            <h2>Appearance &amp; Backup</h2>
+            <div class="field-group">
+              <span class="label-text">Color theme</span>
+              <div class="theme-segmented" role="radiogroup" aria-label="Color theme">
+                <label class="seg-option">
+                  <input type="radio" name="theme-mode" value="system">
+                  <span id="theme-system-label">System</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="theme-mode" value="light">
+                  <span>Light</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="theme-mode" value="dark">
+                  <span>Dark</span>
+                </label>
+              </div>
+            </div>
+
+            <hr class="divider">
+
+            <h3>Backup &amp; Privacy</h3>
+            <p class="muted small">Export saves all memories, chats, and daily logs (excluding your API key for safety).</p>
+            <div class="btn-row mt-sm">
+              <button type="button" class="btn-secondary" id="export-data-btn">Export Backup</button>
+              <label class="btn-secondary file-btn">
+                Import Backup
+                <input type="file" id="import-data-input" accept="application/json" hidden>
+              </label>
+            </div>
+
+            <div class="btn-row mt-md">
+              <button type="button" class="btn-text" id="clear-chat-btn">Clear Chat History</button>
+              <button type="button" class="btn-text danger-text" id="reset-all-btn">Reset Everything</button>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Nav -->
+    <nav class="bottom-nav" aria-label="Mobile">
+      <button type="button" class="bottom-btn is-active" data-view="chat" aria-current="page">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M4 6.5A3.5 3.5 0 0 1 7.5 3h9A3.5 3.5 0 0 1 20 6.5v6A3.5 3.5 0 0 1 16.5 16H11l-4.2 3.6c-.5.4-1.3.1-1.3-.6V16A3.5 3.5 0 0 1 4 12.5v-6Z"/></svg>
+        <span>Chat</span>
+      </button>
+      <button type="button" class="bottom-btn" data-view="today">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M12 3a6.5 6.5 0 0 0 7.9 8.7A8 8 0 1 1 12 3Z"/><path d="M18.5 4.5v3M17 6h3"/></svg>
+        <span>Today</span>
+      </button>
+      <button type="button" class="bottom-btn" data-view="memories">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><path d="M6 4.5A2.5 2.5 0 0 1 8.5 2H18v18H8.5A2.5 2.5 0 0 0 6 22V4.5Z"/><path d="M6 19.5A2.5 2.5 0 0 1 8.5 17H18M10 7h5M10 11h5"/></svg>
+        <span>Memories</span>
+      </button>
+      <button type="button" class="bottom-btn" data-view="settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="icon"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3h.1a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5h.1a1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8v.1a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1Z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Onboarding Dialog (Native Modal) -->
+  <dialog id="onboarding-dialog" class="modal modal-wide" closedby="any" aria-labelledby="onboarding-title">
+    <form method="dialog" class="modal-body" id="onboarding-form">
+      <div class="modal-top">
+        <div>
+          <span class="arabic-salam small-arabic" lang="ar">بِسْمِ اللَّهِ</span>
+          <h1 id="onboarding-title">Assalamu Alaikum, Ammu!</h1>
+          <p class="subtitle">Pick a name and vibe for your personal browser buddy. You can change everything anytime.</p>
+        </div>
+        <button type="submit" value="skip" class="close-x" aria-label="Skip setup">✕</button>
+      </div>
+
+      <div class="field-group mt-md">
+        <span class="label-text">1. Choose your companion's name</span>
+        <div class="name-grid" id="onboarding-name-grid"></div>
+        <label for="onboarding-custom-name" class="visually-hidden">Or type a custom companion name</label>
+        <input type="text" id="onboarding-custom-name" maxlength="28" placeholder="Or type any custom name you love..." autofocus>
+      </div>
+
+      <div class="field-group mt-md">
+        <label for="onboarding-nickname">2. What should I call you?</label>
+        <input type="text" id="onboarding-nickname" maxlength="28" value="Ammu">
+      </div>
+
+      <div class="field-group mt-md">
+        <span class="label-text">3. Pick my personality</span>
+        <div class="vibe-options" id="onboarding-vibe-options" role="radiogroup" aria-label="Choose personality"></div>
+      </div>
+
+      <div class="callout mt-md">
+        Want full smart AI replies? After starting, open <strong>Settings → AI Brain</strong> to paste a Gemini API key locally on your device.
+      </div>
+
+      <div class="modal-footer">
+        <button type="submit" value="skip" class="btn-text">Skip for now</button>
+        <button type="submit" value="save" class="btn-primary">Bismillah, Let's Begin</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Memory Add/Edit Dialog -->
+  <dialog id="memory-dialog" class="modal" closedby="any" aria-labelledby="memory-dialog-title">
+    <form method="dialog" class="modal-body" id="memory-form">
+      <div class="modal-top">
+        <h1 id="memory-dialog-title">Add Memory</h1>
+        <button type="submit" value="cancel" class="close-x" aria-label="Close">✕</button>
+      </div>
+      <input type="hidden" id="memory-edit-id">
+      <div class="field-group">
+        <label for="memory-text-input">What should I remember?</label>
+        <textarea id="memory-text-input" rows="3" maxlength="240" placeholder="e.g., Loves rainy evenings and cardamom chai after Maghrib." required autofocus></textarea>
+      </div>
+      <div class="field-group">
+        <label for="memory-category-input">Category</label>
+        <select id="memory-category-input"></select>
+      </div>
+      <label class="checkbox-row">
+        <input type="checkbox" id="memory-pin-input">
+        <span>Pin this memory (always kept front-of-mind)</span>
+      </label>
+      <div class="modal-footer">
+        <button type="submit" value="cancel" class="btn-text">Cancel</button>
+        <button type="submit" value="save" class="btn-primary">Save Memory</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Confirm Destructive Action Dialog -->
+  <dialog id="confirm-dialog" class="modal modal-sm" closedby="any" aria-labelledby="confirm-dialog-title">
+    <form method="dialog" class="modal-body">
+      <h1 id="confirm-dialog-title">Are you sure?</h1>
+      <p class="subtitle" id="confirm-dialog-message"></p>
+      <div class="modal-footer">
+        <button type="submit" value="cancel" class="btn-secondary" autofocus>Cancel</button>
+        <button type="submit" value="confirm" class="btn-danger" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Toast Notification -->
+  <div class="toast-region" id="toast-region" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

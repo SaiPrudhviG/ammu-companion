@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ammu's Companion icon">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#19664F"/>
+      <stop offset="100%" stop-color="#0D3B2D"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F6D98A"/>
+      <stop offset="100%" stop-color="#C99330"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)"/>
+  <!-- Subtle 8-point Rub el Hizb geometric frame -->
+  <g fill="none" stroke="#F6D98A" stroke-opacity="0.18" stroke-width="6">
+    <rect x="108" y="108" width="296" height="296" rx="18"/>
+    <rect x="108" y="108" width="296" height="296" rx="18" transform="rotate(45 256 256)"/>
+  </g>
+  <!-- Crescent moon -->
+  <path fill="url(#gold)" d="M294 126a132 132 0 1 0 101 217 110 110 0 1 1-101-217z"/>
+  <!-- Playful 8-point star -->
+  <path fill="#FFF8E6" d="M338 158l12 28 30 4-22 20 6 30-26-15-26 15 6-30-22-20 30-4z"/>
+  <!-- Small sparkle dot -->
+  <circle cx="386" cy="248" r="9" fill="#F6D98A" fill-opacity="0.9"/>
+  <circle cx="290" cy="148" r="6" fill="#FFF8E6" fill-opacity="0.8"/>
+</svg>

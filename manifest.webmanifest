@@ -1,0 +1,19 @@
+{
+  "name": "Noor — Ammu's Personal Companion",
+  "short_name": "Noor",
+  "description": "A warm, faith-friendly, playful personal browser companion for Sumaiya (Ammu) with local memory, daily salah & dhikr check-ins, and browser voice.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF7F1",
+  "theme_color": "#155744",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
